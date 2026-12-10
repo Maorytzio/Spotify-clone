@@ -1,5 +1,4 @@
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs';
-import { cookies } from "next/headers";
+import { createRouteHandlerClient } from '@/libs/supabaseServer';
 import { NextResponse } from 'next/server';
 
 import { stripe } from '@/libs/stripe';
@@ -12,9 +11,7 @@ export async function POST(
     const { price, quantity = 1, metadata = {} } = await request.json();
 
     try {
-        const supabase = createRouteHandlerClient({
-            cookies
-        });
+        const supabase = await createRouteHandlerClient();
         const {
             data: { user }
         } = await supabase.auth.getUser();

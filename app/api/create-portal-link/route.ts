@@ -1,5 +1,4 @@
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
-import { cookies } from "next/headers";
+import { createRouteHandlerClient } from '@/libs/supabaseServer';
 import { NextResponse } from 'next/server';
 
 import { stripe } from '@/libs/stripe';
@@ -8,9 +7,7 @@ import { createOrRetrieveCustomer } from '@/libs/supabaseAdmin';
 
 export async function POST() {
     try {
-        const supabase = createRouteHandlerClient({
-            cookies
-        });
+        const supabase = await createRouteHandlerClient();
 
         const {
             data: { user }
@@ -33,6 +30,6 @@ export async function POST() {
         return NextResponse.json({ url });
     } catch (err: any) {
         console.log(err);
-        new NextResponse('Internal Error', { status: 500 })
+        return new NextResponse('Internal Error', { status: 500 })
     }
 };

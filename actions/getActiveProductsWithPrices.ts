@@ -1,11 +1,8 @@
 import { ProductWithPrice } from "@/types";
-import { createServerComponentClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createServerComponentClient } from '@/libs/supabaseServer';
 
 const getActiveProductsWithPrices = async (): Promise<ProductWithPrice[]> => {
-    const supabase = createServerComponentClient({
-        cookies: cookies
-    });
+    const supabase = await createServerComponentClient();
 
     const { data, error } = await supabase
         .from("products")
