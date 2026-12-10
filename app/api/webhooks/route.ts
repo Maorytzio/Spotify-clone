@@ -24,7 +24,7 @@ export async function POST(
     request: Request
 ) {
     const body = await request.text()
-    const sig = headers().get('Stripe-Signature');
+    const sig = (await headers()).get('Stripe-Signature');
 
     const webhookSecret =
         process.env.STRIPE_WEBHOOK_SECRET_LIVE ??
@@ -32,7 +32,9 @@ export async function POST(
     let event: Stripe.Event;
 
     try {
-        if (!sig || !webhookSecret) return;
+        if (!sig || !webhookSecret) {
+            return new NextResponse('Webhook Error: missing signature or secret', { status: 400 });
+        }
         event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
     } catch (err: any) {
         console.log(`❌ Error message: ${err.message}`);
